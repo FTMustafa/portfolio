@@ -71,6 +71,45 @@ function Projects() {
       ) : (
         <div className="projects-grid">
           <div className="project-card">
+            <div className="card-top" style={{ gap: "1rem", alignItems: "flex-start" }}>
+              <h3>
+                Skin Lesion Segmentation in Dermoscopic Images with U-Net-Based
+                Architectures
+              </h3>
+              <span
+                className="language-tag"
+                style={{
+                  background: "rgba(0, 216, 255, 0.15)",
+                  color: "#00d8ff",
+                  whiteSpace: "nowrap",
+                  flexShrink: 0,
+                }}
+              >
+                Paper • PDF
+              </span>
+            </div>
+            <p className="description">
+              A comparative study of seven U-Net-based models (U-Net, Attention
+              U-Net, and U-Net++ with ResNet-34 &amp; EfficientNet-B0 encoders)
+              on 12,703 dermoscopic images (HAM10000, ISIC 2016/2018) towards
+              melanoma detection, reaching up to 94.06% Dice and 89.56% IoU.
+            </p>
+            <div className="card-footer">
+              <div className="stats">
+                <span>📄 ICET 2026 Proceedings (pp. 442–448)</span>
+              </div>
+              <a
+                href="https://webupload.gazi.edu.tr/upload/39/2026/12/11/802bc880-e742-443b-80ea-4a8a65ac9ed4-icet-2026-proceedings.pdf#page=442"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="repo-link"
+              >
+                View Paper &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div className="project-card">
             <div className="card-top">
               <h3>Seminer Raporu</h3>
               <span

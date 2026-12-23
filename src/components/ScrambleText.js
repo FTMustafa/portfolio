@@ -6,7 +6,7 @@ function getRandomChar() {
   return LETTERS[Math.floor(Math.random() * LETTERS.length)];
 }
 
-function ScrambleText({ text, interval = 30, duration = 1000 }) {
+function ScrambleText({ text, interval = 30, duration = 1000, className = "", style }) {
   const [output, setOutput] = useState("");
   
   useEffect(() => {
@@ -41,7 +41,15 @@ function ScrambleText({ text, interval = 30, duration = 1000 }) {
     };
   }, [text, interval, duration]);
 
-  return <div style={{ fontFamily: "monospace", fontSize: "2rem", color: "white" }}>{output}</div>;
+  const defaultStyle = className
+    ? style
+    : { fontFamily: "monospace", fontSize: "2rem", color: "white", ...style };
+
+  return (
+    <div className={className || undefined} style={defaultStyle}>
+      {output}
+    </div>
+  );
 }
 
 export default ScrambleText;

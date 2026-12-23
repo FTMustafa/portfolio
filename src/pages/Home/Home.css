@@ -9,7 +9,8 @@
   overflow-x: hidden;
 }
 
-body, html {
+body,
+html {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
@@ -24,11 +25,42 @@ body, html {
   max-width: 600px;
   width: 100%;
   letter-spacing: 1px;
+  box-sizing: border-box;
+}
+
+.hero-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
 }
 
 #title {
-  /* text-shadow: 2px 2px 0px green; */
+  margin: 0;
   letter-spacing: 2px;
+}
+
+.hero-name {
+  font-family: monospace;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+
+.hero-subtitle {
+  margin: 0;
+  font-weight: 500;
+}
+
+.hero-role {
+  font-family: monospace;
+  font-size: 1.5rem;
+  color: #4ade80;
+  letter-spacing: 2px;
+  text-shadow: 0 0 12px rgba(74, 222, 128, 0.3);
 }
 
 .home-content h3 {
@@ -36,53 +68,243 @@ body, html {
   letter-spacing: 2px;
   font-weight: 400;
   width: 100%;
+  line-height: 1.6;
+  /* color: #e0e0e0; */
 }
 
+/* --- SABİT BOYUTLU CAM OVERLAY PROFİL KARTI --- */
 .profile-card {
-  display: flex;
-  align-items: center;
-  border-radius: 16px;
   position: relative;
-  border: 1px solid transparent;
+  width: 240px;
+  height: 300px;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-  letter-spacing: 1px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #0d0d0d;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  cursor: url("../../components/Images/pointer.png"), pointer;
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  outline: none;
+}
+
+.profile-card:focus-visible {
+  border-color: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.3);
 }
 
 .profile-card img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 12px;
-  filter: brightness(90%);
-  /* box-shadow: 0px 0px 15px rgba(0, 255, 0, 0.2); */
-  flex-shrink: 0;
-  position: relative;
+  display: block;
+  filter: brightness(92%);
+  transition:
+    transform 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+    filter 0.4s ease;
+}
+
+/* Alt kısımda zarif ipucu rozeti */
+.card-hint {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(15, 15, 15, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
   z-index: 2;
-  background-color: #000;
+  transition:
+    opacity 0.25s ease,
+    transform 0.3s ease;
+}
+
+.hint-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #4ade80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.8);
+}
+
+.hint-mobile {
+  display: none;
+}
+
+/* Alttan yukarı kayan buzlu cam bilgi katmanı */
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 12, 12, 0.72) 0%,
+    rgba(14, 14, 14, 0.88) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  z-index: 3;
+  transition:
+    opacity 0.35s ease,
+    transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  box-sizing: border-box;
+}
+
+.overlay-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.overlay-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.overlay-close {
+  display: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.8rem;
+  align-items: center;
+  justify-content: center;
 }
 
 .card-content {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  white-space: nowrap;
-  position: relative;
-  z-index: 1;
+  gap: 10px;
+  margin: auto 0;
+  text-align: left;
 }
 
-.card-content p {
-  margin: 8px 0;
-  font-size: 0.95rem;
-  color: #e0e0e0;
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-.card-content p span {
-  font-weight: 700;
+.info-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 0.78rem;
+  font-weight: 600;
   color: #4ade80;
-  margin-right: 8px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
 }
 
-.mobile-toggle-btn {
-  display: none;
+.info-value {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #f3f4f6;
+  text-align: right;
+}
+
+.status-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #4ade80;
+  font-weight: 500;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #4ade80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.85);
+}
+
+/* --- AÇIK DURUM (.expanded) --- */
+.profile-card.expanded {
+  border-color: rgba(74, 222, 128, 0.6);
+  box-shadow:
+    0 0 22px rgba(74, 222, 128, 0.2),
+    0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.profile-card.expanded img {
+  transform: scale(1.06);
+  filter: brightness(55%);
+}
+
+.profile-card.expanded .card-hint {
+  opacity: 0;
+  transform: translate(-50%, 8px);
+}
+
+.profile-card.expanded .card-overlay {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* --- FARE İLE HOVER (Sadece gerçek hover destekleyen cihazlarda) --- */
+@media (hover: hover) and (pointer: fine) {
+  .profile-card:hover {
+    border-color: rgba(74, 222, 128, 0.6);
+    box-shadow:
+      0 0 22px rgba(74, 222, 128, 0.2),
+      0 14px 32px rgba(0, 0, 0, 0.55);
+    transform: translateY(-3px);
+  }
+
+  .profile-card:hover img {
+    transform: scale(1.06);
+    filter: brightness(55%);
+  }
+
+  .profile-card:hover .card-hint {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+
+  .profile-card:hover .card-overlay {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
 }
 
 /* Fade In */
@@ -94,159 +316,63 @@ body, html {
 }
 
 @keyframes fade {
-  to { opacity: 1; top: 0; }
-}
-
-/* =================================================================
-   MASAÜSTÜ (PC) DÜNYASI (Min-Width: 769px)
-   ================================================================= */
-@media (min-width: 769px) {
-  .profile-card {
-    flex-direction: row;
-    justify-content: flex-start;
-    width: 200px;
-    height: 250px;
-    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-  }
-
-  .profile-card img {
-    width: 200px;
-    height: 250px;
-    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-  }
-
-  .card-content {
-    opacity: 0;
-    transform: translateX(30px);
-    margin-left: 0;
-    transition: opacity 0.3s ease, transform 0.4s ease, margin-left 0.4s ease;
-  }
-
-  .profile-card:hover {
-    width: 400px;
-    background-color: rgba(20, 20, 20, 0.6);
-    backdrop-filter: blur(10px);
-    /* border-color: rgba(74, 222, 128, 0.1); */
-    /* box-shadow: 0px 2px 15px rgba(50, 205, 50, 0.3); */
-    border-color: #4ade80; 
-  
-  /* İKİ KATMANLI GÖLGE:
-     1. Katman: Yeşil parıltı (Glow)
-     2. Katman: Siyah gölge (Depth/Derinlik) */
-  box-shadow: 
-    0 0 15px rgba(74, 222, 128, 0.2), 
-    0 10px 20px rgba(0, 0, 0, 0.4);
-    padding: 10px;
-  }
-
-  .profile-card:hover img {
-    width: 180px;
-    height: 230px;
-    filter: brightness(100%);
-  }
-
-  .profile-card:hover .card-content {
+  to {
     opacity: 1;
-    transform: translateX(0);
-    margin-left: 25px;
-    transition: opacity 0.4s ease 0.15s, transform 0.4s ease 0.15s, margin-left 0.4s ease 0.15s;
+    top: 0;
   }
 }
 
+/* --- MOBİL & DOKUNMATİK --- */
 @media (max-width: 768px) {
-  #title { font-size: 2rem; }
-  .home-content h3 { font-size: 1.1rem; }
-
-  .mobile-toggle-btn {
-    display: flex;
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.6);
-    border: 1px solid #4ade80;
-    color: #4ade80;
-    font-weight: bold;
-    justify-content: center;
-    align-items: center;
-    z-index: 20;
-    backdrop-filter: blur(4px);
+  .hero-header {
+    margin-bottom: 22px;
   }
 
-  /* --- MOBİL KART (Sabit Yapı) --- */
-  .profile-card {
-    flex-direction: column;
-    width: 250px; 
-    transition: height 0.5s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.5s ease;
-    height: 280px; 
-    background-color: transparent;
-    padding: 0;
+  .hero-name {
+    font-size: 1.75rem;
   }
 
-  .profile-card img {
-    width: 100%;
-    height: 280px;
-    margin-bottom: 0;
-    transition: filter 0.3s ease; 
-  }
-  .card-content {
-    width: 100%;
-    overflow: hidden;
-    max-height: 0;
-    opacity: 0;
-    transform: translateY(-50px); 
-    padding: 0 15px;
-    transition: 
-      opacity 0.3s ease, 
-      transform 0.4s ease, 
-      max-height 0.5s ease;
+  .hero-role {
+    font-size: 1.25rem;
+    letter-spacing: 1.5px;
   }
 
-  /* --- MOBİL AÇIK DURUM (.expanded) --- */
-  .profile-card.expanded {
-    /* Açılınca yükseklik içeriğe göre artsın */
-    height: 500px; /* İçeriğin sığacağı kadar max bir değer */
-    background-color: rgba(20, 20, 20, 0.6);
-    backdrop-filter: blur(10px);
-    border-color: rgba(74, 222, 128, 0.3);
+  .home-content h3 {
+    font-size: 1.05rem;
   }
 
-  /* Açıkken resim aynı kalıyor (Zoom YOK) */
-  .profile-card.expanded img {
-    width: 100%;
-    height: 280px;
-    filter: brightness(100%);
+  .hint-desktop {
+    display: none;
   }
 
-  /* Açıkken İçerik */
-  .profile-card.expanded .card-content {
-    max-height: 220px; /* Yazı alanı yüksekliği */
-    opacity: 1;
-    /* Aşağı doğru süzülerek yerine gelsin */
-    transform: translateY(15px); /* Resimden biraz uzaklaşarak dursun */
-    
-    /* Açılış Animasyonu: Gecikmeli gelsin ki parşomen hissi versin */
-    transition: 
-      max-height 0.5s cubic-bezier(0.25, 1, 0.5, 1),
-      opacity 0.4s ease 0.2s, 
-      transform 0.5s cubic-bezier(0.25, 1, 0.5, 1) 0.1s;
+  .hint-mobile {
+    display: inline;
+  }
+
+  .overlay-close {
+    display: inline-flex;
+  }
+
+  .profile-card:active {
+    transform: scale(0.98);
   }
 }
 
-/* Küçük Mobil Ayarı */
 @media (max-width: 480px) {
-  .profile-card, 
-  .profile-card img {
-    /* Küçük ekranda biraz daha daraltabiliriz */
+  .profile-card {
     width: 220px;
+    height: 275px;
   }
-  
-  /* Kapalı yükseklik */
-  .profile-card { height: 280px; }
-  .profile-card img { height: 280px; }
-  
-  /* Açık yükseklik */
-  .profile-card.expanded { height: 480px; }
+
+  .card-overlay {
+    padding: 16px;
+  }
+
+  .info-label {
+    font-size: 0.72rem;
+  }
+
+  .info-value {
+    font-size: 0.85rem;
+  }
 }

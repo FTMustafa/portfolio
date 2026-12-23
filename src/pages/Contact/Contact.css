@@ -231,22 +231,34 @@
   .copy-btn {
     width: auto;
     padding: 12px 25px;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .contact-socials a {
-    width: auto; /* Genişlik serbest */
+    width: 48px;
+    height: 48px;
+    padding: 0;
     justify-content: center;
-    padding: 12px;
+    align-items: center;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    -webkit-tap-highlight-color: transparent;
   }
 
+  .contact-socials a:hover,
+  .copy-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(74, 222, 128, 0.2);
+  }
 
-  /* .contact-socials a, 
-  .copy-btn {
-    width: auto;
-    justify-content: center;
-    padding: 10px;
-  } */
-  
+  .contact-socials a:active,
+  .copy-btn:active {
+    transform: scale(0.94);
+    background: rgba(74, 222, 128, 0.18);
+    border-color: rgba(74, 222, 128, 0.5);
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.25);
+  }
+
   /* Mobilde textleri gizleyip sadece ikon bırakabiliriz veya küçültebiliriz */
   .contact-socials a span {
     display: none; 
@@ -261,5 +273,21 @@
   
   .contact-title {
     font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) and (hover: none) {
+  .contact-socials a:hover,
+  .copy-btn:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .contact-socials a:active,
+  .copy-btn:active {
+    transform: scale(0.94);
+    background: rgba(74, 222, 128, 0.18);
+    border-color: rgba(74, 222, 128, 0.5);
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.25);
   }
 }

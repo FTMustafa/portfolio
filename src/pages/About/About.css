@@ -12,113 +12,242 @@
 }
 
 .about main {
-  /* Divider div'leri yerine gap kullanıyoruz */
   display: flex;
   flex-direction: column;
-  gap: 20px; 
-  
-  border-radius: 16px;
+  gap: 20px;
   width: 800px;
   max-width: 100%;
   margin: 20px 0;
-  padding: 30px 40px; /* Biraz daha ferah padding */
-  
-  /* Daha modern, buzlu cam (Glassmorphism) zemini */
+  padding: 30px 40px;
   backdrop-filter: blur(10px);
-  background-color: rgba(20, 20, 20, 0.4);
+  -webkit-backdrop-filter: blur(10px);
+  background-color: rgba(20, 20, 20, 0.45);
   border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   box-sizing: border-box;
 }
 
-section h2,
-article h2 {
+.about article h2 {
   letter-spacing: 2px;
-  margin-bottom: 10px;
-  color: #4ade80; /* Başlıkları hafif yeşil yaparak bütünlük sağla */
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #4ade80;
   text-shadow: 0 0 10px rgba(74, 222, 128, 0.3);
 }
 
-/* --- PROFESYONEL ARTICLE TASARIMI --- */
-article {
+.about article p {
+  margin: 0;
+  color: #e2e8f0;
+}
+
+/* --- ARTICLE KARTLARI --- */
+.about article {
   display: flex;
   flex-direction: column;
-  letter-spacing: 0.5px; /* 1.5px çok fazlaydı, okumayı zorlaştırır */
+  letter-spacing: 0.4px;
   font-weight: 300;
-  line-height: 1.7; /* Satır aralığını biraz açtık */
-  padding: 20px 25px;
-  border-radius: 12px;
-  
-  /* Varsayılan hal: Çok silik bir sınır ve şeffaf zemin */
-  background: rgba(255, 255, 255, 0.02); 
-  border: 1px solid rgba(255, 255, 255, 0.1); 
-  
-  /* Performanslı animasyon için will-change */
+  line-height: 1.7;
+  padding: 22px 26px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   will-change: transform, border-color, box-shadow;
-  
-  /* Cubic-bezier ile daha "tok" bir animasyon hissi */
-  transition: 
+  transition:
     transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
     background-color 0.3s ease,
     border-color 0.3s ease,
     box-shadow 0.3s ease;
 }
 
-article ul {
-  padding-left: 20px; /* Listeleri biraz içeri al */
+@media (hover: hover) and (pointer: fine) {
+  .about article:hover {
+    transform: translateY(-4px);
+    background-color: rgba(74, 222, 128, 0.04);
+    border-color: rgba(74, 222, 128, 0.65);
+    box-shadow:
+      0 0 15px rgba(74, 222, 128, 0.16),
+      0 10px 20px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* --- EDUCATION TIMELINE --- */
+.education-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.education-item {
+  position: relative;
+  padding-left: 18px;
+  border-left: 2px solid rgba(74, 222, 128, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.education-item::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 7px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #4ade80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.7);
+}
+
+.education-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.education-header h3 {
   margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.5px;
 }
 
-article li {
-  margin-bottom: 5px;
+.edu-date {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.28);
+  padding: 2px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-/* --- HOVER EFEKTLERİ --- */
-article:hover {
-  /* Scale yerine hafif yukarı kaldırma daha modern durur */
-  transform: translateY(-5px); 
-  
-  /* Arka planı çok hafif yeşile çalarak o "çamurlu" renk geçişini engelleriz */
-  background-color: rgba(50, 205, 50, 0.05); 
-  
-  /* Border rengi */
-  border-color: #4ade80; 
-  
-  /* İKİ KATMANLI GÖLGE:
-     1. Katman: Yeşil parıltı (Glow)
-     2. Katman: Siyah gölge (Depth/Derinlik) */
-  box-shadow: 
-    0 0 15px rgba(74, 222, 128, 0.2), 
-    0 10px 20px rgba(0, 0, 0, 0.4);
+.education-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
 }
 
+.edu-school {
+  color: #cbd5e1;
+}
+
+.edu-gpa {
+  color: #94a3b8;
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* --- OUTSIDE OF CODING ROZETLERİ --- */
+.interests-intro {
+  margin-bottom: 12px !important;
+}
+
+.interests-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.interest-tag {
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 6px 14px;
+  border-radius: 999px;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .interest-tag:hover {
+    border-color: rgba(74, 222, 128, 0.5);
+    background: rgba(74, 222, 128, 0.1);
+    color: #ffffff;
+  }
+}
+
+/* Fade In */
 .fade-in {
-  animation: fade 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards; /* Daha yumuşak giriş */
+  animation: fade 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
   opacity: 0;
   position: relative;
   top: 30px;
 }
 
 @keyframes fade {
-  to { opacity: 1; top: 0; }
+  to {
+    opacity: 1;
+    top: 0;
+  }
 }
 
-
-@media (max-width: 480px) {
+@media (max-width: 768px) {
   .about main {
-    padding: 20px;
-    width: 100%;
+    padding: 24px 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .education-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
   }
 
-  section h2, article h2 {
+  .education-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+
+  .edu-date {
+    font-size: 0.74rem;
+    padding: 2px 9px;
+  }
+
+  .edu-gpa {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about {
+    padding: 14px;
+  }
+
+  .about main {
+    padding: 18px;
+    width: 100%;
+    border-radius: 18px;
+  }
+
+  .about article h2 {
     font-size: 1.2rem;
     text-align: left;
   }
 
-  article {
-    padding: 15px;
-    font-size: 0.95rem;
+  .about article {
+    padding: 16px;
+    font-size: 0.94rem;
     text-align: left;
+  }
+
+  .education-header h3 {
+    font-size: 0.98rem;
   }
 }
